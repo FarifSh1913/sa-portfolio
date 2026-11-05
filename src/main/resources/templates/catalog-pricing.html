@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Товары и цены — SA Portfolio</title><link rel="icon" href="data:,"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" th:href="@{/css/app.css}"><link rel="stylesheet" th:href="@{/css/catalog-pricing.css}"><script th:src="@{/js/catalog-pricing.js}" defer></script></head>
+<body><div class="app-shell"><aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<main class="content-area catalog-pricing-page">
+<header class="cp-header"><h1>Товары и цены</h1><p>Каталог товаров, актуальные цены и история изменений</p></header>
+<div class="cp-tabs" role="tablist" aria-label="Представление каталога">
+<button id="cp-products-tab" role="tab" aria-selected="true" aria-controls="cp-panel">Товары</button>
+<button id="cp-prices-tab" role="tab" aria-selected="false" aria-controls="cp-panel" tabindex="-1">Цены</button>
+</div>
+<section id="cp-panel" role="tabpanel" aria-labelledby="cp-products-tab">
+<div class="cp-toolbar"><form id="cp-filter" role="search" autocomplete="off">
+<label class="cp-search"><span class="visually-hidden">Поиск по каталогу</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="cp-query" type="search" maxlength="200" placeholder="Поиск по названию, артикулу или коду товара"></label>
+<button class="cp-primary" type="submit">Найти</button></form></div>
+<div class="cp-feedback"><p id="cp-state" role="status" aria-live="polite"></p><button id="cp-retry" hidden>Повторить загрузку</button></div>
+<div class="cp-table-scroll"><table class="cp-table"><caption id="cp-caption" class="visually-hidden">Актуальные товары</caption><thead><tr id="cp-columns"></tr></thead><tbody id="cp-body"></tbody></table></div>
+<footer class="cp-pagination"><span id="cp-count"></span><label>Строк на странице<select id="cp-size"><option>20</option><option>50</option><option>100</option></select></label><button id="cp-prev">Назад</button><span id="cp-page"></span><button id="cp-next">Далее</button></footer>
+</section>
+<dialog id="cp-card" aria-labelledby="cp-card-title"><header><div><h2 id="cp-card-title">Карточка товара</h2><p id="cp-card-subtitle"></p></div><button id="cp-card-close" class="cp-close" aria-label="Закрыть карточку">×</button></header><div class="cp-dialog-body"><p id="cp-card-state" role="status" aria-live="polite"></p><button id="cp-card-retry" hidden>Повторить загрузку</button><div id="cp-card-content"></div></div></dialog>
+<dialog id="cp-price-card" aria-labelledby="cp-price-card-title"><header><div><h2 id="cp-price-card-title">Карточка цены</h2><p id="cp-price-card-subtitle"></p></div><button id="cp-price-card-close" class="cp-close" aria-label="Закрыть карточку">×</button></header><div class="cp-dialog-body"><p id="cp-price-card-state" role="status" aria-live="polite"></p><button id="cp-price-card-retry" hidden>Повторить загрузку</button><div id="cp-price-card-content"></div></div></dialog>
+</main></div></body></html>

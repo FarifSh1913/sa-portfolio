@@ -27,6 +27,7 @@ public class PortfolioController {
         SECTIONS.put("energo", "Энерго (Информация о клиенте)");
         SECTIONS.put("energo-applications", "Энерго (Обращения)");
         SECTIONS.put("antistress", "Антистресс аналитика");
+        SECTIONS.put("catalog-pricing", "Товары и цены");
     }
 
     @GetMapping("/")
@@ -78,6 +79,12 @@ public class PortfolioController {
     public String energoApplications(Model model) {
         addSectionModel(model, "energo-applications");
         return "energo-applications";
+    }
+
+    @GetMapping("/section/catalog-pricing")
+    public String catalogPricing(Model model) {
+        addSectionModel(model, "catalog-pricing");
+        return "catalog-pricing";
     }
 
     private void addSectionModel(Model model, String activeSlug) {
