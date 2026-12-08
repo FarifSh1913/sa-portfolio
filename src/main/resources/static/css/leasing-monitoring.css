@@ -1,0 +1,160 @@
+.leasing-monitoring-page { padding:0 18px 22px; color:#142039; background:#f2f6f9; font-size:13px; }
+.leasing-monitoring-page h1,.leasing-monitoring-page h2,.leasing-monitoring-page h3 { color:#101b32; font-weight:700; line-height:1.3; }
+.leasing-monitoring-page h1 { margin:0; font-size:17px; letter-spacing:-.35px; }
+.leasing-monitoring-page h2 { margin:0; font-size:15px; letter-spacing:-.2px; }
+.leasing-monitoring-page h3 { margin:0 0 14px; font-size:12px; }
+.leasing-monitoring-page p { margin:0; }
+.leasing-monitoring-page .lm-header { display:grid; grid-template-columns:minmax(200px,.8fr) minmax(280px,1.5fr) auto; align-items:center; gap:22px; margin:0 -18px; padding:16px 20px; background:#fff; border-bottom:1px solid #dce5ee; }
+.leasing-monitoring-page .lm-search-form { display:flex; align-items:center; position:relative; }
+.leasing-monitoring-page .lm-search-icon { width:19px; height:19px; position:absolute; left:12px; color:#66758e; pointer-events:none; }
+.leasing-monitoring-page input,.leasing-monitoring-page select { border:1px solid #d2dce7; border-radius:4px; background:#fff; min-height:36px; padding:7px 10px; color:#142039; font:inherit; }
+.leasing-monitoring-page input::placeholder { color:#74829a; }
+.leasing-monitoring-page #lm-search { width:100%; padding-left:39px; padding-right:64px; background:#f4f7fa; }
+.leasing-monitoring-page button { min-height:36px; padding:7px 13px; border:1px solid #0f5234; border-radius:4px; background:#0f5234; color:#fff; font:inherit; font-weight:500; cursor:pointer; }
+.leasing-monitoring-page button:hover { background:#093c27; }
+.leasing-monitoring-page button:disabled { opacity:.5; cursor:default; }
+.leasing-monitoring-page :focus-visible { outline:3px solid #d4af37; outline-offset:2px; }
+.leasing-monitoring-page #lm-search-button { position:absolute; right:4px; min-height:28px; border:0; padding:4px 8px; color:#0f5234; background:transparent; font-size:11px; }
+.leasing-monitoring-page #lm-search-button:hover { background:#e7eeeb; }
+.leasing-monitoring-page .lm-employee { display:grid; grid-template-columns:32px 1fr; column-gap:9px; align-items:center; position:relative; max-width:220px; padding-left:15px; border-left:1px solid #dce5ee; font-size:11px; }
+.leasing-monitoring-page .lm-avatar { grid-column:1; grid-row:1 / 3; display:grid; place-items:center; width:32px; height:32px; background:#0c4545; color:#fff; border-radius:50%; font-size:12px; font-weight:500; }
+.leasing-monitoring-page .lm-employee strong { grid-column:2; font-size:12px; font-weight:600; }
+.leasing-monitoring-page .lm-employee span { grid-column:2; color:#697994; line-height:1.5; }
+.leasing-monitoring-page .lm-employee .lm-note { grid-column:1 / -1; font-size:9px; margin-top:5px; }
+.leasing-monitoring-page .lm-employee .lm-notifications { font-size:10px; }
+.leasing-monitoring-page .lm-note { color:#6d7b92; font-size:11px; line-height:1.5; }
+.leasing-monitoring-page .lm-search-feedback { margin:10px 0; }
+.leasing-monitoring-page .lm-search-results { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0; list-style:none; }
+.leasing-monitoring-page .lm-search-results:not(:empty) { margin-top:7px; }
+.leasing-monitoring-page .lm-search-results button { background:#fff; border-color:#cbdcd3; color:#0f5234; text-align:left; font-size:12px; }
+.leasing-monitoring-page .lm-search-results button:hover { background:#eaf3ee; }
+.leasing-monitoring-page .lm-panel { min-width:0; padding:14px; margin-bottom:12px; background:#fff; border:1px solid #dfe7ef; border-radius:4px; box-shadow:0 1px 2px #14203903; }
+.leasing-monitoring-page .lm-section-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+.leasing-monitoring-page .lm-client-panel { padding:18px; }
+.leasing-monitoring-page #lm-client-title { font-size:24px; letter-spacing:-.6px; }
+.leasing-monitoring-page .lm-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:16px; }
+.leasing-monitoring-page .lm-field { min-width:0; }
+.leasing-monitoring-page .lm-field > span { display:block; color:#6c7a92; font-size:11px; margin-bottom:5px; }
+.leasing-monitoring-page .lm-field > strong { display:block; font-weight:500; font-size:12px; overflow-wrap:anywhere; }
+.leasing-monitoring-page .lm-client-fields { grid-template-columns:.8fr .85fr 1.7fr 1fr 1fr 1.1fr; gap:0; margin:20px 0; }
+.leasing-monitoring-page .lm-client-fields .lm-field { padding:0 16px; border-left:1px solid #dfe7ef; }
+.leasing-monitoring-page .lm-client-fields .lm-field:first-child { padding-left:0; border:0; }
+.leasing-monitoring-page .lm-client-actions { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.leasing-monitoring-page .lm-form { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.leasing-monitoring-page #lm-client-id { width:150px; font-size:11px; }
+.leasing-monitoring-page #lm-refresh { padding:8px 14px; font-size:12px; }
+.leasing-monitoring-page #lm-refresh::before { content:'↻'; font-size:18px; line-height:12px; margin-right:9px; vertical-align:-1px; }
+.leasing-monitoring-page #lm-sync { color:#6c7a92; font-size:11px; }
+.leasing-monitoring-page .lm-state { font-size:11px; color:#697991; margin:0 2px 12px; }
+.leasing-monitoring-page .lm-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.leasing-monitoring-page .lm-metric { display:flex; gap:12px; align-items:center; min-width:0; min-height:78px; padding:14px 12px; border:1px solid #dfe7ef; border-radius:4px; background:#fff; }
+.leasing-monitoring-page .lm-metric-icon { display:grid; flex:0 0 38px; place-items:center; height:38px; border-radius:50%; background:#f0f5f4; color:#0c4939; }
+.leasing-monitoring-page .lm-metric-icon svg { width:22px; height:22px; }
+.leasing-monitoring-page .lm-metric:nth-child(3) .lm-metric-icon { background:#fff2f3; color:#c53947; }
+.leasing-monitoring-page .lm-metric-text { min-width:0; }
+.leasing-monitoring-page .lm-metric-text span { display:block; font-size:11px; color:#687993; }
+.leasing-monitoring-page .lm-metric-text strong { display:block; margin-top:5px; color:#101b32; font-weight:700; font-size:clamp(16px,1.3vw,22px); line-height:1.15; overflow-wrap:anywhere; }
+.leasing-monitoring-page .lm-metric-note { display:block; margin-top:4px; font-size:10px; color:#8591a2; }
+.leasing-monitoring-page .lm-tables { display:grid; grid-template-columns:1fr 1.07fr; gap:12px; }
+.leasing-monitoring-page .lm-table-panel { display:flex; flex-direction:column; }
+.leasing-monitoring-page .lm-table-panel .lm-section-head { align-items:flex-start; }
+.leasing-monitoring-page .lm-secondary { background:#fff; color:#426078; border-color:#d2dce7; font-size:11px; }
+.leasing-monitoring-page .lm-secondary:hover { background:#f0f5f8; }
+.leasing-monitoring-page #lm-sort { min-height:25px; padding:0; border:0; color:#386b9e; text-decoration:underline; text-underline-offset:3px; font-size:10px; }
+.leasing-monitoring-page .lm-table-wrap { overflow-x:auto; }
+.leasing-monitoring-page table { width:100%; border-collapse:separate; border-spacing:0; font-size:11px; border:1px solid #dfe7ef; border-radius:3px; overflow:hidden; }
+.leasing-monitoring-page th { background:#f2f5f8; font-weight:600; white-space:nowrap; color:#41516a; }
+.leasing-monitoring-page th,.leasing-monitoring-page td { padding:11px 9px; text-align:left; border-right:1px solid #e7edf3; border-bottom:1px solid #e7edf3; vertical-align:middle; }
+.leasing-monitoring-page th:last-child,.leasing-monitoring-page td:last-child { border-right:0; }
+.leasing-monitoring-page tr:last-child td { border-bottom:0; }
+.leasing-monitoring-page td:nth-child(2) { min-width:82px; }
+.leasing-monitoring-page td:nth-child(3),.leasing-monitoring-page td:last-child { white-space:nowrap; }
+.leasing-monitoring-page tbody:empty::after { content:'Данные появятся после синхронизации'; display:table-cell; padding:30px 12px; color:#8b97a9; white-space:nowrap; font-size:11px; }
+.leasing-monitoring-page .lm-table-panel > .lm-note { margin:5px 0 10px; }
+.leasing-monitoring-page .lm-contract-link { min-height:26px; padding:0; border:0; background:transparent; color:#223b59; font-size:11px; text-align:left; }
+.leasing-monitoring-page .lm-contract-link:hover { background:transparent; color:#0f5234; text-decoration:underline; }
+.leasing-monitoring-page .lm-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:20px; font-size:10px; font-weight:500; color:#56647c; background:#f0f3f7; white-space:nowrap; }
+.leasing-monitoring-page .lm-badge::before { content:''; width:7px; height:7px; flex-shrink:0; border-radius:50%; background:#94a2b5; }
+.leasing-monitoring-page .lm-badge[data-tone="success"] { color:#0f5234; background:#eaf5ef; }
+.leasing-monitoring-page .lm-badge[data-tone="success"]::before { background:#38884d; }
+.leasing-monitoring-page .lm-badge[data-tone="pending"] { background:#fcf5e4; color:#705c2a; }
+.leasing-monitoring-page .lm-badge[data-tone="pending"]::before { background:#d8a72e; }
+.leasing-monitoring-page .lm-badge[data-tone="error"] { background:#fceef0; color:#a22c3a; }
+.leasing-monitoring-page .lm-badge[data-tone="error"]::before { background:#c53947; }
+.leasing-monitoring-page .lm-error { color:#ad3541; }
+.leasing-monitoring-page #lm-client-status .lm-badge { border-radius:4px; font-size:11px; padding:6px 10px; }
+.leasing-monitoring-page .lm-filters { margin:8px 0 0; gap:8px; }
+.leasing-monitoring-page .lm-filters label { display:flex; align-items:center; gap:5px; font-size:10px; color:#718099; }
+.leasing-monitoring-page .lm-filters select { min-height:26px; padding:3px 7px; max-width:170px; font-size:10px; }
+.leasing-monitoring-page .lm-columns { display:grid; grid-template-columns:.9fr 1.35fr; gap:24px; }
+.leasing-monitoring-page .lm-business-fields { display:flex; flex-direction:column; gap:9px; padding:4px 0; }
+.leasing-monitoring-page .lm-business-fields .lm-field { display:grid; grid-template-columns:minmax(125px,.8fr) 1.3fr; gap:15px; }
+.leasing-monitoring-page .lm-business-fields .lm-field > span { margin:0; }
+.leasing-monitoring-page .lm-revenue-panel { min-width:0; border-left:1px solid #dfe7ef; padding-left:24px; }
+.leasing-monitoring-page #lm-revenue { min-height:175px; font-size:12px; color:#6c7a92; }
+/* Revenue chart: scoped to the existing monitoring panel. */
+.leasing-monitoring-page .lm-revenue-stats { display:flex; flex-wrap:wrap; gap:14px 24px; padding-bottom:16px; }
+.leasing-monitoring-page .lm-revenue-stats > div { min-width:0; flex:1 1 130px; }
+.leasing-monitoring-page .lm-revenue-stats span { display:block; font-size:10px; margin-bottom:5px; }
+.leasing-monitoring-page .lm-revenue-stats strong { display:block; color:#142039; font-size:13px; font-weight:600; overflow-wrap:anywhere; }
+.leasing-monitoring-page .lm-revenue-stats [data-trend="up"] strong { color:#0f5234; }
+.leasing-monitoring-page .lm-revenue-stats [data-trend="down"] strong { color:#ad3541; }
+.leasing-monitoring-page .lm-revenue-stage { position:relative; width:100%; min-width:0; }
+.leasing-monitoring-page .lm-chart { display:block; width:100%; height:auto; overflow:visible; }
+.leasing-monitoring-page .lm-chart text { fill:#687993; font-size:11px; font-family:inherit; }
+.leasing-monitoring-page .lm-chart text.lm-chart-value { fill:#142039; font-weight:500; }
+.leasing-monitoring-page .lm-chart line { stroke:#e3eaf1; stroke-width:1; }
+.leasing-monitoring-page .lm-chart line.lm-chart-zero { stroke:#b8c9c1; }
+.leasing-monitoring-page .lm-revenue-area { fill:url(#lm-revenue-gradient); }
+.leasing-monitoring-page .lm-revenue-line { fill:none; stroke:#0f5234; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.leasing-monitoring-page .lm-revenue-point { fill:#fff; stroke:#0f5234; stroke-width:2; }
+.leasing-monitoring-page .lm-revenue-selected { fill:#d4af37; stroke:#fff; stroke-width:2; pointer-events:none; }
+.leasing-monitoring-page .lm-chart .lm-revenue-guide { stroke:#718099; stroke-dasharray:3 4; pointer-events:none; }
+.leasing-monitoring-page .lm-revenue-hit { fill:transparent; cursor:crosshair; touch-action:pan-y; }
+.leasing-monitoring-page .lm-revenue-hit:focus-visible { outline:2px solid #d4af37; outline-offset:3px; }
+.leasing-monitoring-page .lm-revenue-tooltip { position:absolute; z-index:2; box-sizing:border-box; width:max-content; max-width:100%; padding:10px 12px; border:1px solid #cbdcd3; border-radius:6px; background:#fff; color:#142039; box-shadow:0 5px 20px #14203918; font-size:11px; line-height:1.6; pointer-events:none; overflow-wrap:anywhere; }
+.leasing-monitoring-page .lm-revenue-tooltip strong,.leasing-monitoring-page .lm-revenue-tooltip span { display:block; }
+.leasing-monitoring-page .lm-revenue-tooltip strong { margin-bottom:3px; color:#0f5234; }
+.leasing-monitoring-page .lm-revenue-enter { animation:lm-revenue-appear .45s ease-out both; }
+@keyframes lm-revenue-appear { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .leasing-monitoring-page .lm-revenue-enter { animation:none; } }
+.leasing-monitoring-page .lm-unit { display:inline-block; border:1px solid #e1e8f0; border-radius:3px; padding:4px 9px; color:#718099; font-size:10px; background:#f7f9fb; }
+.leasing-monitoring-page .lm-unit strong { color:#253953; font-weight:600; }
+.leasing-monitoring-page .lm-exchange .lm-section-head { margin-bottom:10px; }
+.leasing-monitoring-page #lm-exchange { display:flex; flex-wrap:wrap; color:#6c7a92; font-size:12px; }
+.leasing-monitoring-page .lm-exchange-row { display:flex; flex:1 1 240px; align-items:center; justify-content:space-between; gap:12px; padding:12px; border-top:1px solid #e3eaf1; border-right:1px solid #e3eaf1; }
+.leasing-monitoring-page .lm-exchange-row:last-child { border-right:0; }
+.leasing-monitoring-page .lm-exchange-row > span:first-child { font-size:11px; color:#455773; }
+.leasing-monitoring-page #lm-request-id { overflow-wrap:anywhere; margin-top:8px; font-size:9px; }
+.leasing-monitoring-page #lm-request-id:empty { display:none; }
+.leasing-monitoring-page dialog { width:min(620px,calc(100% - 32px)); max-height:85vh; overflow:auto; padding:24px; border:1px solid #dfe7ef; border-radius:5px; background:#fff; color:#142039; box-shadow:0 16px 70px #14203926; }
+.leasing-monitoring-page dialog::backdrop { background:#14203966; }
+.leasing-monitoring-page [hidden] { display:none !important; }
+@media (max-width:1250px) {
+    .leasing-monitoring-page .lm-header { grid-template-columns:1fr auto; gap:12px; }
+    .leasing-monitoring-page .lm-header h1 { grid-column:1 / -1; }
+    .leasing-monitoring-page .lm-client-fields { grid-template-columns:repeat(3,1fr); row-gap:18px; }
+    .leasing-monitoring-page .lm-client-fields .lm-field:nth-child(4) { border:0; padding-left:0; }
+    .leasing-monitoring-page .lm-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .leasing-monitoring-page .lm-tables { grid-template-columns:1fr; gap:0; }
+}
+@media (max-width:900px) {
+    .leasing-monitoring-page .lm-columns { grid-template-columns:1fr; gap:18px; }
+    .leasing-monitoring-page .lm-revenue-panel { border-left:0; border-top:1px solid #dfe7ef; padding:18px 0 0; }
+}
+@media (max-width:600px) {
+    .leasing-monitoring-page { padding:0 12px 16px; }
+    .leasing-monitoring-page .lm-header { margin:0 -12px; padding:14px 12px; grid-template-columns:1fr; }
+    .leasing-monitoring-page .lm-employee { border:0; padding:0; }
+    .leasing-monitoring-page .lm-header h1 { font-size:16px; }
+    .leasing-monitoring-page .lm-client-panel { padding:14px; }
+    .leasing-monitoring-page #lm-client-title { font-size:21px; }
+    .leasing-monitoring-page .lm-client-fields { grid-template-columns:1fr 1fr; }
+    .leasing-monitoring-page .lm-client-fields .lm-field { padding:0 8px; border:0; }
+    .leasing-monitoring-page .lm-client-fields .lm-field:nth-child(odd) { padding-left:0; }
+    .leasing-monitoring-page .lm-client-actions { gap:10px; }
+    .leasing-monitoring-page .lm-metric { padding:11px 8px; gap:7px; }
+    .leasing-monitoring-page .lm-metric-icon { flex-basis:28px; height:28px; }
+    .leasing-monitoring-page .lm-metric-text span { font-size:10px; }
+    .leasing-monitoring-page .lm-metric-text strong { font-size:16px; }
+}

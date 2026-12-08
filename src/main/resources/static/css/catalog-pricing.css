@@ -53,11 +53,13 @@
 .catalog-pricing-page dd{display:flex;align-items:start;gap:6px;margin:0;font-size:13px;min-width:0;overflow-wrap:anywhere}
 .catalog-pricing-page dd>span:first-child{min-width:0}
 .catalog-pricing-page .cp-history{position:relative;flex-shrink:0;display:inline-flex}
-.catalog-pricing-page .cp-history-icon{padding:0;width:22px;min-height:22px;border:0;border-radius:5px;background:#fff3e6;color:#bf6717;font-size:18px;line-height:22px}
-.catalog-pricing-page .cp-history-icon:hover{background:#ffe9ce}
-.catalog-pricing-page .cp-tooltip{position:absolute;right:0;bottom:calc(100% + 8px);z-index:5;width:min(260px,65vw);padding:14px 16px;border:1px solid #f1d4b7;background:#fffcf8;box-shadow:0 6px 24px #17324f24;border-radius:10px;color:var(--cp-ink);font-size:12px;overflow-wrap:anywhere}
+.catalog-pricing-page .cp-history-icon{padding:0;width:22px;min-height:22px;border:0;border-radius:5px;background:#edf5ff;color:#3179b8;font-size:18px;line-height:22px}
+.catalog-pricing-page .cp-history-icon:hover{background:#ddecfc}
+.catalog-pricing-page .cp-tooltip{position:absolute;right:0;bottom:calc(100% + 8px);z-index:5;width:min(260px,65vw);padding:14px 16px;border:1px solid #cbdff0;background:#f8fbff;box-shadow:0 6px 24px #17324f24;border-radius:10px;color:var(--cp-ink);font-size:12px;overflow-wrap:anywhere}
 .catalog-pricing-page .cp-tooltip strong,.catalog-pricing-page .cp-tooltip>span{display:block}
-.catalog-pricing-page .cp-tooltip strong{font-size:10px;color:#946236;margin-bottom:4px}
+.catalog-pricing-page .cp-tooltip strong{font-size:10px;color:#37678f;margin-bottom:4px}
 .catalog-pricing-page .cp-tooltip>span+strong{margin-top:12px}
 @media(max-width:760px){.catalog-pricing-page{padding:22px 12px}.catalog-pricing-page h1{font-size:25px}.catalog-pricing-page .cp-toolbar{padding:16px 14px 0}.catalog-pricing-page .cp-search{width:100%}.catalog-pricing-page #cp-filter{flex-wrap:wrap}.catalog-pricing-page #cp-filter>.cp-primary{margin-left:auto}.catalog-pricing-page .cp-pagination{padding:14px;gap:10px}.catalog-pricing-page #cp-count{width:100%}.catalog-pricing-page dialog header{padding:18px}.catalog-pricing-page .cp-dialog-body{padding:18px}.catalog-pricing-page .cp-field{grid-template-columns:1fr;gap:5px}.catalog-pricing-page .cp-tooltip{right:auto;left:-24px;width:min(260px,65vw)}.catalog-pricing-page dd{justify-content:space-between}.catalog-pricing-page .cp-history .cp-tooltip{left:auto;right:0}}
 @media(prefers-reduced-motion:reduce){.catalog-pricing-page *{transition:none!important;scroll-behavior:auto!important}}
+
+.catalog-pricing-page .cp-history-icon svg{width:20px;height:20px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

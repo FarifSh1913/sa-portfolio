@@ -123,9 +123,11 @@ public class CatalogService {
     }
     public PriceVersions priceVersions(UUID productId, UUID priceTypeId) {
         var node=exchangeLive("/prices/"+productId+"/"+priceTypeId+"/versions",Map.of(),null,null);
-        require(node!=null && node.path("items").isArray() && node.get("items").size()<=2);
+        require(node!=null);
+        var versions=node.isArray()?node:node.path("items");
+        require(versions.isArray());
         List<Price> items=new ArrayList<>();
-        for(var child:node.get("items")) {
+        for(var child:versions) {
             var price=price(child);
             require(productId.equals(price.productId()) && priceTypeId.equals(price.priceTypeId()));
             items.add(price);

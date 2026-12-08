@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Интегра — живая презентация</title><link rel="icon" th:href="@{/presentation/integra-logo.png}"><link rel="stylesheet" th:href="@{/showcase/vendor/bootstrap-icons/bootstrap-icons.min.css}"><link rel="stylesheet" th:href="@{/presentation/presentation.css}"><script th:src="@{/presentation/main.js(v='20261204-support-reference')}" type="module"></script><script th:src="@{/showcase/return.js}" defer></script><link rel="stylesheet" th:href="@{/presentation/refinements.css(v='20261204-support-reference')}"></head>
+<body class="presentation-page"><main id="presentation" th:attr="data-api=@{/api/presentation},data-logo=@{/presentation/integra-logo.png},data-upload-timeout=${uploadTimeout}">
+<div class="p-top-controls"><button id="p-home" class="p-icon" type="button" aria-label="В начало" title="В начало"><i class="bi bi-house" aria-hidden="true"></i></button><button id="p-fullscreen" class="p-icon" type="button" aria-label="Полноэкранный режим" title="Полноэкранный режим"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button><a class="p-icon" th:href="@{/}" data-showcase-return aria-label="Закрыть презентацию" title="Вернуться в каталог"><i class="bi bi-x-lg" aria-hidden="true"></i></a></div>
+<div class="p-viewport"><div id="p-stage">
+<th:block th:replace="~{presentation/slides/01 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/02 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/03 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/04 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/05 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/06 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/07 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/08 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/09 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/10 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/11 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/12 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/13 :: slide}"></th:block>
+<th:block th:replace="~{presentation/slides/14 :: slide}"></th:block>
+</div></div>
+<nav class="p-navigation" aria-label="Навигация по слайдам"><button type="button" id="p-prev" class="p-icon" aria-label="Предыдущий слайд"><i class="bi bi-chevron-left" aria-hidden="true"></i></button><span id="p-counter" aria-live="polite">1 / 12</span><button type="button" id="p-next" class="p-icon" aria-label="Следующий слайд"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></nav>
+<dialog id="p-media-dialog" aria-labelledby="p-media-title"><header><h2 id="p-media-title"></h2><button class="p-icon" type="button" data-upload aria-label="Загрузить или заменить файл" title="Загрузить или заменить файл"><i class="bi bi-upload"></i></button><button class="p-icon" type="button" data-close aria-label="Закрыть"><i class="bi bi-x-lg"></i></button></header><p class="p-media-description" hidden></p><div class="p-media-screen"></div><div class="p-media-status" role="status"></div></dialog>
+<dialog id="p-project-dialog" aria-labelledby="p-project-title"><header><h2 id="p-project-title">Проект</h2><button class="p-icon" type="button" data-close aria-label="Закрыть"><i class="bi bi-x-lg"></i></button></header><div id="p-project-detail"></div><form id="p-project-form"><label>Название проекта<input name="title" required maxlength="300"></label><label>Описание проекта<textarea name="description" rows="4" maxlength="10000"></textarea></label><label>Изображение<input name="file" type="file" accept="image/png,image/jpeg,image/webp"></label><img id="p-project-preview" alt="Предварительный просмотр" hidden><label>Порядковый номер отображения<input name="sortOrder" type="number" step="1" min="-2147483648" max="2147483647" value="1" required></label><button type="submit" class="p-action">Сохранить</button></form><p id="p-project-message" role="status"></p></dialog>
+<dialog id="p-delete-dialog" aria-labelledby="p-delete-title"><header><h2 id="p-delete-title">Удалить проект?</h2><button class="p-icon" type="button" data-close aria-label="Закрыть"><i class="bi bi-x-lg"></i></button></header><p>Удалить проект из списка?</p><div class="p-dialog-actions"><button class="p-action" type="button" data-close>Отмена</button><button class="p-action p-danger" id="p-delete-confirm" type="button">Удалить</button></div><p role="status"></p></dialog>
+</main></body></html>

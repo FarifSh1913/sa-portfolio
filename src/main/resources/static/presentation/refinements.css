@@ -1,0 +1,125 @@
+/* Scoped refinements; preserve the original source texture under one dark overlay. */
+.presentation-page{--presentation-background:linear-gradient(125deg,#08071099,#10091a99),url('./background.png') center/100% 100% no-repeat}
+.presentation-page .p-processors{grid-template-columns:1fr;gap:12px}
+.presentation-page .p-processors .p-media-link{width:auto;margin:0;font-size:17px}
+.presentation-page .p-processors .p-connector-group{padding:12px 16px}
+.presentation-page .p-processors .p-connector-group>div{gap:4px 12px}
+.presentation-page .p-scenario-bubble{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:230px;text-align:center;padding:9px 12px;background:#302643f2;border:1px solid #9e7ace88;border-radius:10px;font-size:16px;line-height:1.3;pointer-events:none}
+.presentation-page .p-comparison-hint{position:absolute;left:50%;top:77%;transform:translateX(-50%);padding:7px 16px;background:#522c41;border:1px solid #eb87987a;border-radius:12px;font-size:17px}
+.presentation-page .p-vs{top:50%;padding:13px 25px;background:#191320;letter-spacing:5px}
+.presentation-page .p-slide:has([data-diagram=architecture])>h1{text-align:center}
+.presentation-page .p-architecture-shell{fill:#62408b55;stroke:#b69be0;stroke-width:1.6;filter:drop-shadow(0 0 12px #8f62c32b)}
+.presentation-page .p-technology img{width:66px;height:35px;object-fit:contain}
+.presentation-page .p-support-center{left:21%;top:50%;width:300px;height:300px}
+.presentation-page .p-support-item{width:350px}
+.presentation-page .p-support-item[data-support='0']{left:68%;top:11%}
+.presentation-page .p-support-item[data-support='1']{left:71.5%;top:29.6%}
+.presentation-page .p-support-item[data-support='2']{left:75%;top:48.2%}
+.presentation-page .p-support-item[data-support='3']{left:78.5%;top:66.8%}
+.presentation-page .p-support-item[data-support='4']{left:82%;top:85.4%}
+.presentation-page .p-support-item .p-media-link{text-align:left;font-size:23px;padding:20px}
+.presentation-page .p-support-item i{margin-right:14px;color:#bba2f3}
+.presentation-page .p-contact-slide{padding-top:175px}
+.presentation-page .p-contact-slide h1{position:relative;z-index:1;font-size:53px;max-width:850px;margin:30px 0 55px;text-align:left}
+.presentation-page .p-contact-brand{left:60px;top:35px;transform:none;font-size:38px}
+.presentation-page .p-contact-brand .p-logo{width:90px;height:90px}
+.presentation-page .p-contacts{position:relative;z-index:1;max-width:770px;margin:0;gap:12px}
+.presentation-page .p-contacts .p-panel{background:#21192b88;font-size:25px}
+.presentation-page .p-contact-mesh{position:absolute;right:-80px;top:30px;width:630px;height:750px;opacity:.48;transform:rotate(-14deg);pointer-events:none}
+.presentation-page .p-contact-mesh .p-wire{stroke:#8e6dbb;stroke-width:1}
+.presentation-page .p-qr-space{position:absolute;right:105px;bottom:100px;width:150px;height:150px;border-radius:16px;background:#160f2066}
+.presentation-page .p-project-more{color:#cfb6ff;display:block;margin-top:15px;text-decoration:underline}
+.presentation-page .p-project-card.p-demo-card{grid-column:1/-1;grid-template-columns:260px 1fr;min-height:260px}
+.presentation-page .p-demo-card img{width:250px;height:220px}
+.presentation-page .p-demo-card .p-project-main p{max-height:none;font-size:21px;line-height:1.5}
+.presentation-page .p-arch-brokers .p-arch-items{gap:8px}
+.presentation-page .p-arch-brokers .p-technology{font-size:15px;gap:2px}
+.presentation-page .p-arch-brokers .p-technology img{height:29px;width:95px}
+.presentation-page .p-arch-infra .p-technology img{width:86px}
+.presentation-page .p-arch-note{transform:translateY(16px)}
+
+/* Navigation and diagrams stay on the shared PowerPoint background. */
+.presentation-page .p-comparison-plate{fill:#30244266;stroke:#a88bd64d;stroke-width:1.5}
+.presentation-page .p-manual-plate{fill:#46233344;stroke:#d88ba344}
+.presentation-page .p-vs{top:52%;font-size:34px;font-weight:700;background:transparent;letter-spacing:6px}
+.presentation-page .p-comparison-hint{top:79%;font-size:15px;white-space:nowrap;box-shadow:0 6px 25px #120d1c88}
+.presentation-page .p-processors .p-connector-group>div{display:flex;flex-wrap:wrap;gap:7px}
+.presentation-page .p-processors .p-media-link{background:#66508024;border:1px solid #a38bca2b;border-radius:8px;padding:7px 11px;line-height:1.25}
+.presentation-page .p-processors .p-media-link:hover{background:#8e69bb55;border-color:#b79ae7}
+.presentation-page .p-scenarios{gap:28px;margin-top:55px}
+.presentation-page .p-scenarios>.p-panel{background:linear-gradient(150deg,#44325977,#211a2e88);border-color:#b091df45;height:410px;padding-top:32px}
+.presentation-page .p-scenario-bubble{top:5%;font-size:15px;max-width:90%;box-shadow:0 8px 25px #100a1a66}
+.presentation-page .p-support{overflow:hidden;height:625px}
+.presentation-page .p-support-center{left:24%;top:50%;width:470px;height:470px;border:1px solid #dbc7ff8c;background:radial-gradient(circle at 35% 25%,#fff,#e8dff9 65%,#b29bd3);box-shadow:0 14px 0 #594077,0 30px 85px #07050c88,inset 0 0 40px #ffffff;z-index:2}
+.presentation-page .p-support-center:before{content:'';position:absolute;inset:-19px;border:1px solid #bc94ff38;border-radius:50%;pointer-events:none}
+.presentation-page .p-support-center .p-logo{width:280px;height:280px}
+.presentation-page .p-support-center:hover{box-shadow:0 14px 0 #594077,0 0 90px #a478ff55,inset 0 0 40px #fff}
+.presentation-page .p-support-center.is-pressed{box-shadow:0 10px 0 #654389,0 0 95px #ad76ff88,inset 0 0 45px #fff;animation:p-support-press .65s ease}
+.presentation-page .p-support-item{width:350px;z-index:2}
+.presentation-page .p-support-item[data-support='0']{left:67%;top:11.2%}
+.presentation-page .p-support-item[data-support='1']{left:69.8%;top:29.8%}
+.presentation-page .p-support-item[data-support='2']{left:72.7%;top:48.4%}
+.presentation-page .p-support-item[data-support='3']{left:75.5%;top:67.1%}
+.presentation-page .p-support-item[data-support='4']{left:78.3%;top:85.7%}
+.presentation-page .p-support-item .p-media-link{background:linear-gradient(110deg,#4e3b68,#2b223c);box-shadow:0 10px 30px #0c071d44;border-color:#b999e87a;padding:20px;font-size:22px;min-height:78px}
+.presentation-page .p-support-item .p-media-link:hover{border-color:#ddc6ff;box-shadow:0 0 30px #9a69dc33}
+.presentation-page .p-support-flow{stroke:#c3a0fb;stroke-width:2;opacity:.85}
+@keyframes p-support-press{40%{scale:.965}100%{scale:1}}
+.presentation-page .p-contact-slide{padding-top:100px}
+.presentation-page .p-contact-slide h1{max-width:730px;font-size:57px;line-height:1.12;letter-spacing:-2px;margin:10px 0 48px;text-wrap:balance}
+.presentation-page .p-contacts{max-width:650px;gap:15px}
+.presentation-page .p-contacts .p-panel{font-size:23px;min-height:86px;border-radius:18px;background:linear-gradient(110deg,#58417255,#211a3280);border-color:#c2a0ed35;box-shadow:0 12px 30px #0a061b22}
+.presentation-page .p-contacts i{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:13px;background:#a074dc1f;color:#d7bdff}
+.presentation-page .p-contact-mesh{right:-5px;top:30px;width:650px;height:730px;opacity:1;transform:perspective(1200px) rotateY(-13deg) rotateZ(-7deg)}
+.presentation-page .p-contact-mesh:before{content:'';position:absolute;inset:60px -10px;background:radial-gradient(ellipse,#9558e94d,transparent 65%);filter:blur(25px)}
+.presentation-page .p-hero-halo{fill:#9b6de009;stroke:#a27cda22;stroke-width:1}
+.presentation-page .p-hero-orbit{fill:none;stroke:#b59aff40;stroke-dasharray:5 16;transform-origin:340px 345px;animation:p-hero-rotate 65s linear infinite}
+.presentation-page .p-hero-trace{fill:none;stroke:#b090ec6b;stroke-width:2}
+.presentation-page .p-hero-node{fill:#c1a1ff;filter:drop-shadow(0 0 9px #b789ff);animation:p-node-glow 3s ease-in-out infinite alternate}
+.presentation-page .p-hero-chip{stroke:#d1b6ff;stroke-width:2;filter:drop-shadow(0 15px 30px #8050d488)}
+.presentation-page .p-hero-core{fill:#eee8ff;stroke:#e6d7ff;stroke-width:1}
+.presentation-page .p-hero-pin{fill:none;stroke:#c5a6ff;stroke-width:5}
+@keyframes p-hero-rotate{to{rotate:360deg}}
+@keyframes p-node-glow{to{opacity:.4}}
+.presentation-page .p-slide[data-case].is-active{animation:p-enter .65s both}
+.presentation-page .p-architecture-shell{fill:#8050b04d;stroke:#c09af1;stroke-width:2}
+
+.presentation-page .p-support-origin{fill:#c5b2ef}
+
+/* The projects slide currently displays a fixed UI-only collection. */
+.presentation-page .p-projects-static{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-height:none;overflow:visible;padding:4px 0}
+.presentation-page .p-static-project{grid-template-columns:1fr;grid-template-rows:66px 1fr;gap:16px;min-height:290px;padding:24px;background:linear-gradient(145deg,#392d4880,#252031cc)}
+.presentation-page .p-static-project .p-project-visual{display:flex;align-items:center;color:#c6aff3;font-size:38px}
+.presentation-page .p-static-project .p-project-visual img{width:150px;height:66px;object-fit:contain;object-position:left center}
+.presentation-page .p-static-project h2{padding-right:0;font-size:23px;line-height:1.25;margin-bottom:12px}
+.presentation-page .p-static-project p{max-height:none;overflow:visible;font-size:19px;line-height:1.4;margin:0}
+.presentation-page .p-static-project .p-project-more{font-size:18px;margin-top:14px}
+
+/* Service reveal: one finite flow, using the presentation's existing palette. */
+.presentation-page .p-support-center{top:46%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.presentation-page .p-support-center .p-logo{width:245px;height:235px}
+.presentation-page .p-support-center strong{font-size:40px;color:#6d5ed4;font-weight:600}
+.presentation-page .p-support-caption{position:absolute;left:24%;top:88%;transform:translateX(-50%);width:470px;text-align:center;font-size:22px;line-height:1.4;color:#d1c3ea;margin:0}
+.presentation-page .p-support-item{animation:p-support-reveal .5s ease-out both}
+.presentation-page .p-support-item .p-media-link{display:flex;align-items:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;animation:p-support-glow .65s ease-out}
+.presentation-page .p-support-item .p-media-link:hover,.presentation-page .p-support-item .p-media-link:focus-visible{transform:scale(1.02);border-color:#ddc6ff;box-shadow:0 0 30px #9a69dc55}
+.presentation-page .p-support-item small{display:block;font-size:16px;line-height:1.35;color:#d1c3ea;margin-top:7px}
+.presentation-page .p-support-item[data-support='4'] .p-media-link{animation:p-support-glow .65s ease-out,p-support-accent .65s .45s ease-in-out}
+.presentation-page .p-support-flow{filter:drop-shadow(0 0 4px #b58ae766)}
+.presentation-page .p-support-dot{fill:#eee2ff;filter:drop-shadow(0 0 6px #c3a0fb)}
+@keyframes p-support-reveal{from{opacity:0;translate:18px 0}to{opacity:1;translate:0 0}}
+@keyframes p-support-glow{from{box-shadow:0 0 27px #b58ae777}to{box-shadow:0 10px 30px #0c071d44}}
+@keyframes p-support-accent{50%{border-color:#ddc6ff;box-shadow:0 0 34px #ad76ff88}}
+@media(prefers-reduced-motion:reduce){.presentation-page .p-support-item,.presentation-page .p-support-item .p-media-link,.presentation-page .p-support-center.is-pressed{animation:none!important;transition:none}}
+
+/* Reference composition: cards follow the outer contour of the hub. */
+.presentation-page .p-support-item{width:580px}
+.presentation-page .p-support-item[data-support='0']{left:71%;top:10%}
+.presentation-page .p-support-item[data-support='1']{left:74%;top:28%}
+.presentation-page .p-support-item[data-support='2']{left:76%;top:46%}
+.presentation-page .p-support-item[data-support='3']{left:74%;top:64%}
+.presentation-page .p-support-item[data-support='4']{left:72%;top:82%;width:620px}
+.presentation-page .p-support-item .p-media-link{min-height:88px;padding:10px 18px;gap:22px;font-size:27px;border-radius:22px}
+.presentation-page .p-support-item i{display:grid;place-items:center;flex:0 0 66px;height:66px;margin:0;border-radius:17px;background:linear-gradient(145deg,#8054b777,#4e347255);box-shadow:inset 0 1px 0 #dac3ff22;color:#eee2ff;font-size:37px}
+.presentation-page .p-support-item small{font-size:18px}
+.presentation-page .p-support-junction{fill:#eee2ff;filter:drop-shadow(0 0 5px #bb8bf4)}

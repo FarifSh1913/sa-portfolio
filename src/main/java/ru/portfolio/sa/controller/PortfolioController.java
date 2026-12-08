@@ -20,6 +20,7 @@ public class PortfolioController {
     private static final Map<String, String> SECTIONS = new LinkedHashMap<>();
 
     static {
+        SECTIONS.put("order-monitoring", "Мониторинг заказов");
         SECTIONS.put("architecture", "Архитектура");
         SECTIONS.put("artifacts", "Артефакты аналитика");
         SECTIONS.put("ai-agent", "Camunda + AI агент");
@@ -27,11 +28,14 @@ public class PortfolioController {
         SECTIONS.put("energo", "Энерго (Информация о клиенте)");
         SECTIONS.put("energo-applications", "Энерго (Обращения)");
         SECTIONS.put("antistress", "Антистресс аналитика");
+        SECTIONS.put("leasing-monitoring", "Мониторинг лизинговых клиентов");
         SECTIONS.put("catalog-pricing", "Товары и цены");
+        SECTIONS.put("metallurgy", "Личный кабинет металлургического завода");
     }
 
     @GetMapping("/")
-    public String home() {
+    public String home(Model model) {
+        model.addAttribute("showcaseRoutes", ru.portfolio.sa.showcase.CaseRoutes.paths());
         return "home";
     }
 
@@ -81,10 +85,28 @@ public class PortfolioController {
         return "energo-applications";
     }
 
+    @GetMapping("/section/leasing-monitoring")
+    public String leasingMonitoring(Model model) {
+        addSectionModel(model, "leasing-monitoring");
+        return "leasing-monitoring";
+    }
+
+    @GetMapping("/section/metallurgy")
+    public String metallurgy(Model model) {
+        addSectionModel(model, "metallurgy");
+        return "metallurgy";
+    }
+
     @GetMapping("/section/catalog-pricing")
     public String catalogPricing(Model model) {
         addSectionModel(model, "catalog-pricing");
         return "catalog-pricing";
+    }
+
+    @GetMapping("/section/order-monitoring")
+    public String orderMonitoring(Model model) {
+        addSectionModel(model, "order-monitoring");
+        return "order-monitoring";
     }
 
     private void addSectionModel(Model model, String activeSlug) {

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Мониторинг заказов",
+    "sectionPath": "/section/order-monitoring"
+  },
+  {
+    "name": "Архитектура",
+    "sectionPath": "/section/architecture"
+  },
+  {
+    "name": "Артефакты аналитика",
+    "sectionPath": "/section/artifacts"
+  },
+  {
+    "name": "Camunda + AI агент",
+    "sectionPath": "/section/ai-agent"
+  },
+  {
+    "name": "Планы на вечер",
+    "sectionPath": "/section/evening-plans"
+  },
+  {
+    "name": "Энерго (Информация о клиенте)",
+    "sectionPath": "/section/energo"
+  },
+  {
+    "name": "Энерго (Обращения)",
+    "sectionPath": "/section/energo-applications"
+  },
+  {
+    "name": "Антистресс аналитика",
+    "sectionPath": "/section/antistress"
+  },
+  {
+    "name": "Мониторинг лизинговых клиентов",
+    "sectionPath": "/section/leasing-monitoring"
+  },
+  {
+    "name": "Товары и цены",
+    "sectionPath": "/section/catalog-pricing"
+  },
+  {
+    "name": "Личный кабинет металлургического завода",
+    "sectionPath": "/section/metallurgy"
+  },
+  {
+    "name": "Полевой ветеринар",
+    "sectionPath": "/section/vet-field"
+  }
+]

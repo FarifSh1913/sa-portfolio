@@ -160,3 +160,6 @@ Temporary Items
 
 # macOS
 .DS_Store
+
+# Local order storage
+/data/

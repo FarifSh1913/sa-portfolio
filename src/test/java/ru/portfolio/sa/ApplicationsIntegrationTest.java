@@ -17,13 +17,16 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@org.junit.jupiter.api.extension.ExtendWith(org.springframework.boot.test.system.OutputCaptureExtension.class)
 class ApplicationsIntegrationTest {
     MockRestServiceServer server;
     MockMvc mvc;
+    IntegraService integra;
     @BeforeEach void setup() {
         var builder = RestClient.builder(); server = MockRestServiceServer.bindTo(builder).build();
-        mvc = MockMvcBuilders.standaloneSetup(new IntegrationController(new IntegraService(builder.build(),
-                "https://integra.test", "https://integra.test/rest/evening-plans", "/rest/accaunt-info", "/rest/accaunt-details/all", "/rest/fin-results"))).build();
+        integra = new IntegraService(builder.build(),
+                "https://integra.test", "https://integra.test/rest/evening-plans", "/rest/accaunt-info", "/rest/accaunt-details/all", "/rest/fin-results");
+        mvc = MockMvcBuilders.standaloneSetup(new IntegrationController(integra)).build();
     }
     @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(booleans = {true, false})
@@ -109,5 +112,45 @@ class ApplicationsIntegrationTest {
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().bytes(bytes))
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header().string("Content-Disposition",containsString("attachment")))
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header().string("X-Content-Type-Options","nosniff")); server.verify();
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {404, 500})
+    void putUpstreamErrorsRemainFailuresWithoutLeakingBody(int upstreamStatus, org.springframework.boot.test.system.CapturedOutput output) throws Exception {
+        org.springframework.test.util.ReflectionTestUtils.setField(integra, "diagnosticsEnabled", true);
+        server.expect(requestTo("https://integra.test/rest/crm-client/task")).andExpect(method(HttpMethod.PUT))
+                .andRespond(withStatus(HttpStatus.valueOf(upstreamStatus)).contentType(MediaType.APPLICATION_JSON)
+                        .body("{\"message\":\"Connector for /crm-client/task not found\",\"secret\":\"private\"}"));
+        mvc.perform(multipart(HttpMethod.PUT, "/api/integration/applications")
+                .param("applicationId", "APP-1").param("employeeId", "EMP-1").param("status", "APPROVED"))
+                .andExpect(status().isBadGateway())
+                .andExpect(jsonPath("$.message").value(containsString("HTTP " + upstreamStatus)))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().string(
+                        not(anyOf(containsString("Connector"), containsString("private")))));
+        server.verify();
+        org.assertj.core.api.Assertions.assertThat(output.getOut()).contains("status=" + upstreamStatus, "outcome=upstream_http_error").doesNotContain("Connector for", "private");
+    }
+
+    @Test void putTimeoutRemainsGatewayTimeout(org.springframework.boot.test.system.CapturedOutput output) throws Exception {
+        org.springframework.test.util.ReflectionTestUtils.setField(integra, "diagnosticsEnabled", true);
+        server.expect(requestTo("https://integra.test/rest/crm-client/task")).andExpect(method(HttpMethod.PUT))
+                .andRespond(withException(new java.net.SocketTimeoutException("private transport details")));
+        mvc.perform(multipart(HttpMethod.PUT, "/api/integration/applications")
+                .param("applicationId", "APP-1").param("employeeId", "EMP-1").param("status", "APPROVED"))
+                .andExpect(status().isGatewayTimeout())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().string(not(containsString("private"))));
+        server.verify();
+        org.assertj.core.api.Assertions.assertThat(output.getOut()).contains("status=unavailable", "cause=SocketTimeoutException").doesNotContain("private transport details");
+    }
+
+    @Test void emptyFilePartIsOmitted() throws Exception {
+        server.expect(requestTo("https://integra.test/rest/crm-client/task")).andExpect(method(HttpMethod.PUT))
+                .andExpect(org.springframework.test.web.client.match.MockRestRequestMatchers.content().string(not(containsString("name=\"file\""))))
+                .andRespond(withNoContent());
+        mvc.perform(multipart(HttpMethod.PUT, "/api/integration/applications")
+                .file(new MockMultipartFile("file", "", "application/octet-stream", new byte[0]))
+                .param("applicationId", "APP-1").param("employeeId", "EMP-1").param("status", "APPROVED"))
+                .andExpect(status().isOk());
+        server.verify();
     }
 }

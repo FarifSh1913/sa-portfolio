@@ -1,0 +1,16 @@
+import{enterDiagram}from'./diagrams.js?v=20261204-support-reference';import{createMedia}from'./media.js';import{createProjects}from'./projects.js?v=20261202-static';
+const root=document.getElementById('presentation'),stage=document.getElementById('p-stage'),allSlides=[...stage.querySelectorAll('.p-slide')],mainSlides=allSlides.filter(s=>!s.dataset.case),caseSlides=allSlides.filter(s=>s.dataset.case),prev=document.getElementById('p-prev'),next=document.getElementById('p-next'),full=document.getElementById('p-fullscreen');
+const storage='integra.presentation.slide';let current=0,slides=mainSlides,nested=false,leave=()=>{};const media=createMedia(),projects=createProjects();
+root.querySelectorAll('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function show(index){if(index<0||index>=slides.length)return;leave();media.close();allSlides.forEach(s=>{s.hidden=true;s.classList.remove('is-active');});current=index;const slide=slides[index];slide.hidden=false;slide.classList.add('is-active');slide.querySelectorAll('.p-reveal').forEach((n,i)=>n.style.setProperty('--delay',Math.min(i*.13,1.8)+'s'));const stopDiagram=enterDiagram(slide),stopMedia=media.enter(slide),stopProjects=!nested&&index===10?projects.enter():()=>{};leave=()=>{stopDiagram();stopMedia();stopProjects();};prev.disabled=index===0;next.disabled=index===slides.length-1;document.getElementById('p-home').hidden=nested;document.getElementById('p-counter').textContent=`${index+1} / ${slides.length}`;try{if(!nested)localStorage.setItem(storage,String(index));}catch{}}
+document.getElementById('p-home').onclick=()=>{if(!nested)show(0);};
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+document.addEventListener('keydown',event=>{if(root.querySelector('dialog[open]')||event.target.closest('input,textarea,select,video,audio,[contenteditable=true]'))return;if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(current+(event.key==='ArrowLeft'?-1:1));}});
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen();}catch{full.title='Полноэкранный режим недоступен в этом браузере';}};
+document.addEventListener('fullscreenchange',()=>{const enabled=!!document.fullscreenElement;full.querySelector('i').className='bi bi-'+(enabled?'fullscreen-exit':'arrows-fullscreen');full.setAttribute('aria-label',enabled?'Выйти из полноэкранного режима':'Полноэкранный режим');full.title=full.getAttribute('aria-label');resize();});
+function resize(){const box=root.querySelector('.p-viewport').getBoundingClientRect();stage.style.transform=`scale(${Math.min(box.width/1440,box.height/810)})`;}
+new ResizeObserver(resize).observe(root.querySelector('.p-viewport'));resize();let saved;try{saved=Number(localStorage.getItem(storage));}catch{}show(Number.isInteger(saved)&&saved>=0&&saved<slides.length?saved:0);
+window.addEventListener('pagehide',()=>{leave();media.close();});window.addEventListener('pageshow',event=>{if(event.persisted)show(current);});
+
+document.addEventListener('presentation:case',()=>{nested=true;slides=caseSlides;show(0);});
+root.querySelector('[data-showcase-return]').addEventListener('click',event=>{if(nested){event.preventDefault();nested=false;slides=mainSlides;show(10);}});

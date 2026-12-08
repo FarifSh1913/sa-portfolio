@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мониторинг заказов — SA Portfolio</title><link rel="icon" href="data:,">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/app.css}"><link rel="stylesheet" th:href="@{/css/order-monitoring.css}">
+<script th:src="@{/js/order-monitoring.js}" defer></script></head><body>
+<div class="app-shell"><aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+<main class="content-area om" id="om-root" th:attr="data-api=@{/api/order-monitoring}">
+<header><p class="eyebrow">РЕЕСТР ВХОДЯЩИХ ДОКУМЕНТОВ</p><h1>Мониторинг заказов</h1><p class="text-secondary">Новые заказы сверху · время поступления</p></header>
+<form id="om-filters" class="om-panel om-filters"><label>Номер заказа<input class="form-control" name="orderNumber" type="text" maxlength="200"></label><label>GLN покупателя<input class="form-control" name="buyerIln" type="text" maxlength="200"></label><label>GLN продавца<input class="form-control" name="sellerIln" type="text" maxlength="200"></label><label>Номер договора<input class="form-control" name="contractNumber" type="text" maxlength="200"></label><label>Поступление с<input class="form-control" name="receivedFrom" type="datetime-local" maxlength="200"></label><label>Поступление по<input class="form-control" name="receivedTo" type="datetime-local" maxlength="200"></label><label>Прочтение<select class="form-select" name="isRead"><option value="">Все</option><option value="true">Прочитанные</option><option value="false">Непрочитанные</option></select></label><label>Валидация<select class="form-select" name="isValid"><option value="">Все</option><option value="true">Пройдена</option><option value="false">Не пройдена</option></select></label>
+<div class="om-actions"><button class="btn btn-dark" type="submit">Применить</button><button class="btn btn-outline-secondary" type="reset">Сбросить</button></div></form>
+<section class="om-panel"><div id="om-state" role="status" aria-live="polite"></div>
+<div class="om-scroll"><table class="om-table"><caption class="visually-hidden">Реестр заказов</caption><thead><tr><th scope="col">Прочтение</th><th scope="col">Номер заказа</th><th scope="col">Дата заказа</th><th scope="col">GLN покупателя</th><th scope="col">GLN продавца</th><th scope="col">Номер договора</th><th scope="col">Дата поставки</th><th scope="col">Позиций</th><th scope="col">Сумма без НДС</th><th scope="col">Валюта</th><th scope="col">Поступление ↓</th><th scope="col">XML</th></tr></thead><tbody id="om-rows"></tbody></table></div>
+<nav class="om-pagination" aria-label="Страницы заказов"><button id="om-prev" class="btn btn-outline-secondary">Назад</button><span id="om-page"></span><button id="om-next" class="btn btn-outline-secondary">Вперёд</button><label>На странице <select id="om-size" class="form-select"><option>25</option><option>50</option><option>100</option></select></label></nav></section>
+<dialog id="om-dialog" aria-labelledby="om-title"><header class="om-dialog-head"><h2 id="om-title">Заказ</h2><button id="om-close" class="btn btn-outline-secondary" aria-label="Закрыть карточку">Закрыть</button></header><p id="om-detail-state" role="status" aria-live="polite"></p><div id="om-detail"></div></dialog>
+</main></div></body></html>

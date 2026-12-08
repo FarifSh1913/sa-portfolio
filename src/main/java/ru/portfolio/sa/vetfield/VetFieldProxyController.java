@@ -27,7 +27,7 @@ public class VetFieldProxyController {
     private final ObjectMapper mapper;
     private final String base;
     public VetFieldProxyController(RestClient integraHttpClient, ObjectMapper mapper,
-            @Value("${VET_FIELD_INTEGRA_BASE_URL:}") String base,
+            @Value("${VET_FIELD_INTEGRA_BASE_URL:${integra.base-url}/rest/vet-field}") String base,
             @Value("${VET_FIELD_INTEGRA_TOKEN:}") String token) {
         this.base = base.replaceAll("/+$", "");
         this.mapper = mapper;

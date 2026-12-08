@@ -3,8 +3,9 @@ server:
 spring:
   servlet:
     multipart:
-      max-file-size: 10MB
-      max-request-size: 11MB
+      max-file-size: ${MULTIPART_MAX_FILE_SIZE:10MB}
+      max-request-size: ${MULTIPART_MAX_REQUEST_SIZE:11MB}
+      file-size-threshold: ${MULTIPART_FILE_SIZE_THRESHOLD:0B}
   application:
     name: sa-portfolio
 management:
@@ -19,7 +20,35 @@ evening-plans:
   mock-enabled: ${EVENING_PLANS_MOCK_ENABLED:false}
 
 integra:
+  diagnostics-enabled: ${INTEGRA_DIAGNOSTICS_ENABLED:false}
   base-url: ${INTEGRA_BASE_URL:https://integra-preprod.7tech.cloud}
   account-info-path: /rest/accaunt-info
   crm-path: /rest/accaunt-details/all
   finance-path: /rest/fin-results
+
+leasing-monitoring:
+  api-url: ${LEASING_MONITORING_API_URL:${integra.base-url}/rest/leasing-monitoring}
+  clients-url: ${LEASING_MONITORING_CLIENTS_URL:${integra.base-url}/rest/leasing-clients/search}
+
+metallurgy:
+  orders-url: ${METALLURGY_ORDERS_URL:${integra.base-url}/rest/production/orders}
+
+catalog:
+  api-url: ${CATALOG_API_URL:}
+  demo-enabled: ${CATALOG_DEMO_ENABLED:false}
+
+order-monitoring:
+  api-url: ${ORDER_MONITORING_API_URL:${integra.base-url}/rest/orders}
+  api-token: ${ORDER_MONITORING_API_TOKEN:}
+
+showcase:
+  api-url: ${INTEGRA_CATALOG_API_URL:${integra.base-url}/rest/knowledge-base}
+  api-token: ${INTEGRA_CATALOG_API_TOKEN:}
+
+presentation:
+  media-path: ${PRESENTATION_MEDIA_PATH:/rest/knowledge-base/media}
+  projects-path: ${PRESENTATION_PROJECTS_PATH:/rest/knowledge-base/projects}
+  api-token: ${PRESENTATION_API_TOKEN:}
+  connect-timeout: ${PRESENTATION_CONNECT_TIMEOUT:5s}
+  read-timeout: ${PRESENTATION_READ_TIMEOUT:35s}
+  upload-timeout-ms: ${PRESENTATION_UPLOAD_TIMEOUT_MS:300000}

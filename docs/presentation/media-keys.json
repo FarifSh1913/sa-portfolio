@@ -1,0 +1,246 @@
+[
+  {
+    "mediaKey": "connector.http",
+    "title": "HTTP/HTTPS"
+  },
+  {
+    "mediaKey": "connector.tcp-udp",
+    "title": "TCP-UDP"
+  },
+  {
+    "mediaKey": "connector.websocket",
+    "title": "WebSocket"
+  },
+  {
+    "mediaKey": "connector.jms",
+    "title": "JMS"
+  },
+  {
+    "mediaKey": "connector.ssh",
+    "title": "SSH"
+  },
+  {
+    "mediaKey": "connector.rabbitmq",
+    "title": "RabbitMQ"
+  },
+  {
+    "mediaKey": "connector.activemq",
+    "title": "ActiveMQ"
+  },
+  {
+    "mediaKey": "connector.kafka",
+    "title": "Kafka"
+  },
+  {
+    "mediaKey": "connector.ibm-mq",
+    "title": "IBM MQ"
+  },
+  {
+    "mediaKey": "connector.postgresql",
+    "title": "PostgreSQL"
+  },
+  {
+    "mediaKey": "connector.mysql",
+    "title": "MySQL"
+  },
+  {
+    "mediaKey": "connector.mssql",
+    "title": "MS SQL"
+  },
+  {
+    "mediaKey": "connector.oracle",
+    "title": "Oracle"
+  },
+  {
+    "mediaKey": "connector.sybase",
+    "title": "Sybase"
+  },
+  {
+    "mediaKey": "connector.cron",
+    "title": "Cron"
+  },
+  {
+    "mediaKey": "connector.timer",
+    "title": "Таймер"
+  },
+  {
+    "mediaKey": "connector.1c",
+    "title": "1С (OData)"
+  },
+  {
+    "mediaKey": "connector.telegram",
+    "title": "Telegram"
+  },
+  {
+    "mediaKey": "connector.max",
+    "title": "MAX"
+  },
+  {
+    "mediaKey": "connector.jira",
+    "title": "Jira"
+  },
+  {
+    "mediaKey": "connector.7tech-mdm",
+    "title": "7tech MDM"
+  },
+  {
+    "mediaKey": "connector.imap",
+    "title": "IMAP/IMAPS"
+  },
+  {
+    "mediaKey": "connector.pop3",
+    "title": "POP3/POP3S"
+  },
+  {
+    "mediaKey": "connector.smb",
+    "title": "SMB"
+  },
+  {
+    "mediaKey": "connector.ftp",
+    "title": "FTP/SFTP/FTPS"
+  },
+  {
+    "mediaKey": "connector.openapi",
+    "title": "OpenAPI"
+  },
+  {
+    "mediaKey": "connector.wsdl",
+    "title": "WSDL"
+  },
+  {
+    "mediaKey": "processor.http",
+    "title": "HTTP"
+  },
+  {
+    "mediaKey": "processor.sql",
+    "title": "SQL"
+  },
+  {
+    "mediaKey": "processor.mongo",
+    "title": "Mongo"
+  },
+  {
+    "mediaKey": "processor.redis",
+    "title": "Redis"
+  },
+  {
+    "mediaKey": "processor.mapping",
+    "title": "Маппинг данных"
+  },
+  {
+    "mediaKey": "processor.arrays",
+    "title": "Объединение и разделение массивов данных"
+  },
+  {
+    "mediaKey": "processor.filter",
+    "title": "Фильтрация и удаление значений"
+  },
+  {
+    "mediaKey": "processor.validation",
+    "title": "Валидация тела сообщения (xsd, JSON scheme)"
+  },
+  {
+    "mediaKey": "processor.ifthenelse",
+    "title": "IfThenElse"
+  },
+  {
+    "mediaKey": "processor.archive",
+    "title": "Архивирование и разархивирование"
+  },
+  {
+    "mediaKey": "processor.excel",
+    "title": "Парсинг и генерация Excel"
+  },
+  {
+    "mediaKey": "processor.text",
+    "title": "Генерация и обработка текстовых файлов"
+  },
+  {
+    "mediaKey": "processor.ldap",
+    "title": "Управление службой каталогов LDAP"
+  },
+  {
+    "mediaKey": "processor.jira",
+    "title": "Управление Jira"
+  },
+  {
+    "mediaKey": "feature.notifications",
+    "title": "Гибкая настройка уведомлений о важных событиях через e-mail и Telegram"
+  },
+  {
+    "mediaKey": "feature.multitenancy",
+    "title": "Мультитенантность"
+  },
+  {
+    "mediaKey": "feature.delivery",
+    "title": "Очередность и гарантия доставки сообщений"
+  },
+  {
+    "mediaKey": "feature.audit",
+    "title": "Аудит действий пользователей"
+  },
+  {
+    "mediaKey": "feature.versions",
+    "title": "Версионность интеграций"
+  },
+  {
+    "mediaKey": "feature.masking",
+    "title": "Маскирование данных в интерфейсе"
+  },
+  {
+    "mediaKey": "feature.encryption",
+    "title": "Шифрование данных"
+  },
+  {
+    "mediaKey": "feature.vault",
+    "title": "Хранение секретов в Vault"
+  },
+  {
+    "mediaKey": "feature.stores",
+    "title": "Встроенные Key Value Store, Data Store и Queue"
+  },
+  {
+    "mediaKey": "feature.proxy",
+    "title": "Гибкая настройка прокси"
+  },
+  {
+    "mediaKey": "feature.roles",
+    "title": "Гибкая ролевая модель"
+  },
+  {
+    "mediaKey": "feature.keycloak",
+    "title": "Авторизация через KeyCloak"
+  },
+  {
+    "mediaKey": "support.updates",
+    "title": "Обновления"
+  },
+  {
+    "mediaKey": "support.technical",
+    "title": "Техническая поддержка"
+  },
+  {
+    "mediaKey": "support.vendor",
+    "title": "Вендорская поддержка"
+  },
+  {
+    "mediaKey": "support.training",
+    "title": "Обучение"
+  },
+  {
+    "mediaKey": "support.implementation",
+    "title": "Внедрение"
+  },
+  {
+    "mediaKey": "slide.advantages",
+    "title": "Достоинства"
+  },
+  {
+    "mediaKey": "slide.monitoring",
+    "title": "Встроенный мониторинг"
+  },
+  {
+    "mediaKey": "project.{id}.image",
+    "title": "Изображение проекта"
+  }
+]

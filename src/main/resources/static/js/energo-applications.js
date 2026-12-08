@@ -111,7 +111,7 @@
     }
     function textBlock(box, title, text) { if (!text) return; const section = node('section',null,'energo-detail-group'); section.append(node('h3',title),node('p',text,'applications-text')); box.append(section); }
     async function openDetail(id, employeeId, successMessage) {
-        const version = ++state.detailVersion; state.detail = null; const dialog = $('detailDialog'), box = $('detailBody'); box.replaceChildren(node('p','Загрузка заявления…')); $('detailActions').replaceChildren(); if (!dialog.open) dialog.showModal();
+        const version = ++state.detailVersion; state.detail = null; const dialog = $('detailDialog'), box = $('detailBody'); box.replaceChildren(node('p','Загрузка заявления…')); $('detailActions').replaceChildren(); $('detailActions').hidden = true; if (!dialog.open) dialog.showModal();
         try {
             const data = await request(`/${encodeURIComponent(id)}`); if (version !== state.detailVersion || !dialog.open) return;
             if (!data || data.applicationId !== id) throw new Error();
@@ -121,7 +121,8 @@
             textBlock(box,'Причина отклонения',data.reason); textBlock(box,'Результат обработки',data.result); attachments(box,[...(data.employeeFiles || []),data.employeeFile].filter(Boolean),'Файлы сотрудника');
             if (employeeId && data.financialData) { const f = data.financialData; const section = node('section',null,'energo-detail-group'); section.append(node('h3','Финансовая информация')); fields(section,[['Период',f.period],['Начисления',f.currentCharges],['Задолженность',f.debtAmount],['Переплата',f.overpaymentAmount],['Статус оплаты',f.paymentStatus],['Последний платеж',f.lastPaymentAmount],['Дата платежа',f.lastPaymentDate]]); box.append(section); }
             for (const entry of data.history || []) { const section = node('section',null,'energo-detail-group'); section.append(node('h3',`${date(entry.createdAt)} · ${names[entry.status] || value(entry.status)}`)); textBlock(section,'Причина',entry.reason); textBlock(section,'Результат',entry.result); attachments(section,entry.files,'Файлы'); box.append(section); }
-            if (employeeId) for (const status of ['APPROVED','REJECTED','PROCESSED']) { const b = node('button',names[status],status === 'APPROVED' ? 'energo-primary' : 'energo-retry'); b.onclick = () => openAction(status); $('detailActions').append(b); }
+            $('detailActions').hidden = !employeeId || data.status !== 'CREATED';
+            if (employeeId && data.status === 'CREATED') for (const status of ['APPROVED','REJECTED','PROCESSED']) { const b = node('button',names[status],status === 'APPROVED' ? 'energo-primary' : 'energo-retry'); b.onclick = () => openAction(status); $('detailActions').append(b); }
         } catch (_) { if (version !== state.detailVersion) return; box.replaceChildren(node('p','Не удалось загрузить заявление.','energo-state is-error')); const retry = node('button','Повторить','energo-retry'); retry.onclick = () => openDetail(id,employeeId); box.append(retry); }
     }
     function resetForm(form) { form.reset(); form.querySelector('[data-error]').textContent = ''; form.querySelector('[data-counter]').textContent = '0 / 1000'; }
