@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Оценка — SA Portfolio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../estimation/style.css" />
+    <script src="../../estimation/vendor/xlsx.full.min.js" defer></script>
+    <script type="module" src="../../estimation/app.mjs"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="../../">SA Portfolio</a>
+        <nav id="menu">
+          <a href="../order-monitoring">Мониторинг заказов</a
+          ><a class="active" href="./">▦ Оценка</a
+          ><a href="../architecture">Архитектура</a
+          ><a href="../artifacts">Артефакты аналитика</a
+          ><a href="../ai-agent">Camunda + AI агент</a
+          ><a href="../evening-plans">Планы на вечер</a
+          ><a href="../energo">Энерго</a
+          ><a href="../energo-applications">Обращения</a
+          ><a href="../antistress">Антистресс аналитика</a
+          ><a href="../leasing-monitoring">Мониторинг лизинговых клиентов</a
+          ><a href="../catalog-pricing">Товары и цены</a
+          ><a href="../metallurgy">Личный кабинет завода</a
+          ><a href="../vet-field">Полевой ветеринар</a>
+        </nav>
+        <small>Локальный демонстрационный прототип</small>
+      </aside>
+      <main class="content-area est">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">ПРЕСЕЙЛ · ПЛАНИРОВАНИЕ ПРОЕКТОВ</p>
+            <h1>Оценка</h1>
+            <p>От требований до коммерческого расчёта</p>
+          </div>
+          <span class="badge">Данные хранятся в этом браузере</span>
+        </header>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <nav class="tabs" id="types"></nav>
+        <div id="app">Загрузка локальной базы знаний…</div>
+        <footer id="actions"></footer>
+      </main>
+    </div>
+    <dialog id="modal">
+      <header>
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" aria-label="Закрыть">Закрыть</button>
+      </header>
+      <div id="modal-body"></div>
+    </dialog>
+    <aside id="assistant" hidden aria-label="ИИ-ассистент">
+      <button id="assistant-close">Закрыть</button>
+      <h2>ИИ-ассистент</h2>
+      <p class="muted">
+        Демонстрационные предложения. Данные не отправляются на серверы.
+      </p>
+      <div id="assistant-body"></div>
+    </aside>
+    <input type="file" id="excel-file" accept=".xlsx,.xls" hidden />
+  </body>
+</html>
